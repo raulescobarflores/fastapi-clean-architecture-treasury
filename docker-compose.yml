@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-treasury}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-treasury}
+      POSTGRES_DB: ${POSTGRES_DB:-treasury_sync}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-treasury} -d ${POSTGRES_DB:-treasury_sync}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-treasury}:${POSTGRES_PASSWORD:-treasury}@postgres:5432/${POSTGRES_DB:-treasury_sync}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-change-me-in-production-32-bytes-minimum}
+      ERP_WEBHOOK_SECRET: ${ERP_WEBHOOK_SECRET:-dev-erp-webhook-hmac-secret}
+      ERP_MODE: ${ERP_MODE:-sandbox}
+      AI_MODE: ${AI_MODE:-mock}
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
