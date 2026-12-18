@@ -9,6 +9,10 @@ from treasury_sync.config import get_settings
 DEFAULT_MIGRATIONS_DIR = Path(__file__).resolve().parents[4] / "migrations"
 
 
+def _list_up_migrations(migrations_dir: Path) -> list[Path]:
+    return sorted(migrations_dir.glob("*.up.sql"))
+
+
 async def _ensure_migrations_table(conn: psycopg.AsyncConnection) -> None:
     await conn.execute(
         """
@@ -34,7 +38,7 @@ async def apply_migrations(
             await cur.execute("SELECT version FROM schema_migrations")
             existing = {row[0] for row in await cur.fetchall()}
 
-        up_files = sorted(migrations_dir.glob("*.up.sql"))
+        up_files = await asyncio.to_thread(_list_up_migrations, migrations_dir)
         for sql_file in up_files:
             version = sql_file.name.removesuffix(".up.sql")
             if version in existing:

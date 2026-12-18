@@ -4,8 +4,8 @@ from uuid import uuid4
 
 import httpx
 import pytest
-
 from tests.fakes import FakeERPClient, InMemoryStore, InMemoryUnitOfWork
+
 from treasury_sync.config import Settings
 from treasury_sync.domain.entities import Company, User
 from treasury_sync.domain.value_objects import CountryCode, CurrencyCode, UserRole

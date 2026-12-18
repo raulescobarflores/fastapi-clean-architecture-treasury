@@ -93,7 +93,9 @@ class ReportRepository(Protocol):
 
 class AIRepository(Protocol):
     async def create_run(self, run: AIAnalysisRun) -> AIAnalysisRun: ...
-    async def create_proposals(self, proposals: list[AIActionProposal]) -> list[AIActionProposal]: ...
+    async def create_proposals(
+        self, proposals: list[AIActionProposal]
+    ) -> list[AIActionProposal]: ...
     async def get_proposal(
         self,
         proposal_id: UUID,

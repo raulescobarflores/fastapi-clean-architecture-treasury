@@ -180,7 +180,11 @@ class InMemoryReportRepo:
                 order.country_code != scope.country_code or order.company_id != scope.company_id
             ):
                 continue
-            if scope.is_regional and country_code is not None and order.country_code != country_code:
+            if (
+                scope.is_regional
+                and country_code is not None
+                and order.country_code != country_code
+            ):
                 continue
             if currency is not None and order.money.currency != currency:
                 continue

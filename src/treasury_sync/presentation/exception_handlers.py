@@ -14,7 +14,6 @@ from treasury_sync.domain.exceptions import (
     ValidationError,
 )
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -95,5 +94,8 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content=_error_payload("INTERNAL_SERVER_ERROR", "An unexpected internal error occurred"),
+            content=_error_payload(
+                "INTERNAL_SERVER_ERROR",
+                "An unexpected internal error occurred",
+            ),
         )
